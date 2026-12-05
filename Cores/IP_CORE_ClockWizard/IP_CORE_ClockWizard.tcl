@@ -57,15 +57,23 @@ proc IP_CORE_ClockWizard {params} {
 	    #this is a dictionary, so parse things differently
 
 	    #get the frequency
-	    if { [dict exists $settings "freq" ] } {
-		#set out clock name
-		set clk_freq [dict get $settings "freq"]
-		dict append property_list CONFIG.CLK_OUT${clk}_PORT clk_[string map {"." "_"} ${clk_freq}]MHz
-		dict append property_list CONFIG.CLKOUT${clk}_REQUESTED_OUT_FREQ ${clk_freq}
-	    } else {
+	    if { ! [dict exists $settings "freq" ] } {
 		error "clk $clk is missing the frequency"
-	    }
+	    }	    	    
+	    set clk_freq [dict get $settings "freq"]
+	    dict append property_list CONFIG.CLKOUT${clk}_REQUESTED_OUT_FREQ ${clk_freq}
 
+	    #generate the name	    
+	    if { [dict exists $settings "name" ] } {
+		set clk_name [dict get $settings "name"]
+		dict append property_list CONFIG.CLK_OUT${clk}_PORT ${clk_name}
+		#give this clock a global freq value
+		set clk_freq_hz "${clk_freq}000000"
+		set ::${clk_name}_FREQ ${clk_freq_hz}
+	    } else {
+		dict append property_list CONFIG.CLK_OUT${clk}_PORT clk_[string map {"." "_"} ${clk_freq}]MHz
+	    }
+	    
 	    #get any options
 	    if { [dict exists $settings "options" ] } {
 		dict for {option value} [dict get $settings "options"] {
