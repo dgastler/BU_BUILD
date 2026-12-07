@@ -69,7 +69,11 @@ proc IP_CORE_ClockWizard {params} {
 		dict append property_list CONFIG.CLK_OUT${clk}_PORT ${clk_name}
 		#give this clock a global freq value
 		set clk_freq_hz "${clk_freq}000000"
+		#set for use in BD
 		set ::${clk_name}_FREQ ${clk_freq_hz}
+		#set for global use in hdl
+		set clk_freq_name "${clk_name}_FREQ"
+		Add_Global_Constant ${clk_freq_name} integer ${clk_freq_hz}
 	    } else {
 		dict append property_list CONFIG.CLK_OUT${clk}_PORT clk_[string map {"." "_"} ${clk_freq}]MHz
 	    }

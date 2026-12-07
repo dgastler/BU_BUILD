@@ -12,7 +12,8 @@ proc Add_Global_Constant {name type value} {
     if { [info exists global_constants] == 0 } {
 	set global_constants [dict create ${name} [dict create type ${type} value ${value}]]
     } else {
-	dict append global_constants ${name} [dict create type ${type} value ${value}]
+	#dict append global_constants ${name} [dict create type ${type} value ${value}]
+	dict set global_constants ${name} [dict create type ${type} value ${value}]
     }
 }
 
@@ -23,7 +24,6 @@ proc Add_Global_Constant {name type value} {
 proc Generate_Globals_SV {filename_base} {
 
     global global_constants
-
 
     #########################################################
     # Global include file
